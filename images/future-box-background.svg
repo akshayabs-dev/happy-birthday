@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520">
+  <defs>
+    <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6d8f3"/>
+      <stop offset="1" stop-color="#cdb7e5"/>
+    </linearGradient>
+    <pattern id="confetti" width="100" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="18" r="4" fill="#fff" opacity=".8"/>
+      <circle cx="74" cy="56" r="3" fill="#fff" opacity=".75"/>
+      <circle cx="47" cy="81" r="2" fill="#8f73b4" opacity=".42"/>
+      <circle cx="90" cy="12" r="2" fill="#fff" opacity=".8"/>
+      <path d="M37 24l5 8-5 8-5-8z" fill="#fff" opacity=".75"/>
+      <path d="M82 76l4 6-4 6-4-6z" fill="#a88bc7" opacity=".55"/>
+      <path d="M7 62l7-7m-7 0 7 7" stroke="#fff" stroke-width="2" opacity=".8"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="520" fill="url(#lavender)"/>
+  <rect width="1400" height="520" fill="url(#confetti)" opacity=".8"/>
+  <g fill="none" stroke="#fff" stroke-width="4" opacity=".85">
+    <path d="M-20 26Q340 210 700 28T1420 34"/>
+    <path d="M-20 68Q340 250 700 70T1420 76" opacity=".65"/>
+  </g>
+  <g fill="#fff" opacity=".82">
+    <path d="M90 73l40 12-17 42z"/>
+    <path d="M185 113l38 11-16 40z"/>
+    <path d="M283 146l37 9-16 41z"/>
+    <path d="M390 172l38 4-10 43z"/>
+    <path d="M510 190l38-5-1 44z"/>
+    <path d="M625 192l37-12 8 44z"/>
+    <path d="M745 177l35-17 15 42z"/>
+    <path d="M860 151l32-21 19 39z"/>
+    <path d="M974 117l30-25 23 37z"/>
+    <path d="M1085 81l28-28 26 35z"/>
+    <path d="M1202 51l25-31 30 33z"/>
+    <path d="M1315 35l23-31 30 32z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".85">
+    <circle cx="106" cy="322" r="16"/>
+    <circle cx="1284" cy="290" r="20"/>
+    <circle cx="119" cy="440" r="10"/>
+    <circle cx="1312" cy="438" r="12"/>
+    <path d="M42 252l8-15 8 15 16 2-12 11 4 16-16-8-14 8 3-16-12-11z"/>
+    <path d="M1320 186l7-14 8 14 15 2-11 10 3 14-15-7-13 7 3-14-11-10z"/>
+    <path d="M179 468l7-13 7 13 14 2-10 9 3 13-14-7-13 7 2-13-10-9z"/>
+    <path d="M1240 466l7-13 7 13 14 2-10 9 3 13-14-7-13 7 2-13-10-9z"/>
+  </g>
+</svg>
