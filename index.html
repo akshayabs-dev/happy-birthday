@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshaya ♡ Vignesh — Our Little Love Story</title>
+<meta name="description" content="A cute baby-pink interactive love story website.">
+
+<style>
+:root{
+  --pink:#ff8fbd;
+  --hot:#ff5fa3;
+  --soft:#ffd8e9;
+  --cream:#fff7fb;
+  --purple:#b58cff;
+  --text:#5a3150;
+  --glass:rgba(255,255,255,.72);
+  --shadow:0 20px 70px rgba(201,74,135,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Trebuchet MS","Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%,#ffd7e9 0,transparent 28%),
+    radial-gradient(circle at 90% 20%,#e9dcff 0,transparent 28%),
+    linear-gradient(135deg,#fff9fc,#fff0f7 48%,#f7efff);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  opacity:.18;
+  background-image:
+    radial-gradient(#fff 1px,transparent 1px),
+    radial-gradient(#ff80b6 1px,transparent 1px);
+  background-size:37px 37px,61px 61px;
+  background-position:0 0,20px 15px;
+}
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:14px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(184,62,107,.18);backdrop-filter:blur(10px);
+}
+.logo{font-weight:900;color:#fff4f8;font-size:21px}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;color:#fff4f8;font-size:14px}
+.navlinks a:hover{color:#ffd4e2}
+.hero{
+  min-height:100vh;padding:120px 10% 70px;display:grid;
+  place-items:center;text-align:left;position:relative;overflow:hidden;
+  color:#fff7fb;
+  background:
+    linear-gradient(120deg,#82679f 0%,#a188bd 55%,#82679f 100%);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,#fff 0 1px,transparent 2px),
+    radial-gradient(circle,#ffd4e6 0 1.5px,transparent 2.5px),
+    radial-gradient(circle,#ffe38a 0 1.3px,transparent 2.6px),
+    radial-gradient(circle,#f5f2ff 0 1.4px,transparent 2.7px),
+    radial-gradient(circle,#d9b5ff 0 1.5px,transparent 2.8px),
+    radial-gradient(circle,#fff 0 1px,transparent 2px);
+  background-size:87px 91px,131px 127px,97px 103px,149px 137px,113px 127px,177px 161px;
+  background-position:0 0,40px 30px,70px 10px,20px 60px,100px 40px,90px 70px;
+  opacity:.65;animation:glitter-drift 14s linear infinite,glitter-pulse 2s ease-in-out infinite alternate
+}
+.hero-inner{
+  width:min(1200px,100%);display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:48px;position:relative;z-index:1
+}
+.hero-copy{max-width:570px}
+.hero h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(48px,7vw,76px);line-height:1.05;margin:0 0 20px;
+  color:#fff4f8;text-shadow:0 0 12px rgba(255,190,219,.75),0 0 32px rgba(255,95,163,.55);
+  animation:neon-pulse 2.8s ease-in-out infinite alternate
+}
+.subtitle{font-size:18px;line-height:1.65;max-width:390px;margin:0 0 28px;color:#ffe5ef}
+.hero .cta{
+  display:inline-block;text-decoration:none;padding:13px 22px;border-radius:10px;
+  background:#e783a5;color:#fff;font-size:15px;
+  box-shadow:0 0 12px rgba(255,177,208,.65),0 0 28px rgba(255,95,163,.35);
+  transition:background .2s,transform .2s,box-shadow .2s
+}
+.hero .cta:hover{background:#f092b0;transform:translateY(-2px);box-shadow:0 0 18px rgba(255,215,232,.85),0 0 36px rgba(255,95,163,.55)}
+.hero-art{min-height:400px;display:grid;place-items:center;position:relative}
+.hero-heart{width:min(100%,430px);overflow:visible;filter:drop-shadow(0 0 12px rgba(255,153,196,.75)) drop-shadow(0 0 28px rgba(255,95,163,.4))}
+.hero-heart path{
+  fill:none;stroke:#ffc0da;stroke-width:3;stroke-linecap:round;
+  stroke-linejoin:round
+}
+.hero-heart path+path{stroke:#ffd3e4;stroke-width:2.5}
+.hero-float{
+  position:absolute;color:#ffcade;pointer-events:none;
+  text-shadow:0 0 18px rgba(255,166,202,.9)
+}
+.hero-float{font-size:24px;opacity:.8;animation:float-heart 4s ease-in-out infinite}
+.hero-float.one{top:22%;right:19%}.hero-float.two{bottom:18%;right:10%;font-size:18px;animation-delay:1.5s}
+.hero-float.mini{font-size:13px;opacity:.75}
+.hero-float.mini-one{top:12%;left:25%;animation-delay:.4s}
+.hero-float.mini-two{top:38%;right:8%;font-size:11px;animation-delay:1.2s}
+.hero-float.mini-three{bottom:12%;right:31%;font-size:12px;animation-delay:2s}
+.hero-float.mini-four{bottom:25%;left:12%;animation-delay:.8s}
+.hero-float.mini-five{top:61%;left:29%;font-size:11px;animation-delay:1.6s}
+.hero-float.mini-six{top:20%;right:43%;font-size:12px;animation-delay:2.4s}
+@keyframes float-heart{50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes glitter-drift{to{background-position:87px 91px,171px 157px,167px 113px,169px 197px,213px 167px,267px 231px}}
+@keyframes glitter-pulse{to{opacity:.3}}
+@keyframes neon-pulse{to{text-shadow:0 0 18px rgba(255,220,235,.95),0 0 42px rgba(255,95,163,.75)}}
+.pill{
+  display:inline-block;padding:9px 16px;border-radius:999px;
+  background:#fff;border:1px solid #ffd0e2;box-shadow:var(--shadow);margin:5px;
+}
+.cta{
+  border:0;cursor:pointer;color:white;font-weight:bold;font-size:15px;
+  padding:15px 24px;border-radius:999px;
+  background:linear-gradient(135deg,#ff6eaa,#b98aff);
+  box-shadow:0 12px 35px rgba(255,100,170,.3);transition:.25s;
+}
+.cta:hover{transform:translateY(-4px) scale(1.03)}
+.section{padding:95px 7%;position:relative}
+.title{text-align:center;margin-bottom:48px}
+.title small{letter-spacing:4px;color:#d25b91;font-weight:bold}
+.title h2{font-size:clamp(34px,5vw,58px);margin-top:10px;color:#6d3c58}
+.container{max-width:1120px;margin:auto}
+.story-card,.letter,.future,.locked,.gallery-card{
+  background:var(--glass);border:1px solid rgba(255,150,195,.28);
+  backdrop-filter:blur(15px);box-shadow:var(--shadow);border-radius:30px;
+}
+.story-card{padding:34px;margin-bottom:24px;position:relative;overflow:hidden}
+.story-card:after{
+  content:"♡";position:absolute;right:20px;top:10px;font-size:100px;
+  color:rgba(255,120,175,.08);transform:rotate(-15deg)
+}
+.chapter{display:flex;gap:20px;align-items:flex-start}
+.num{
+  min-width:58px;height:58px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ff9fc7,#c49cff);color:#fff;font-weight:900;
+  box-shadow:0 10px 25px rgba(255,110,170,.2)
+}
+.story-card h3{font-size:25px;color:#c34e88;margin-bottom:8px}
+.story-card p{line-height:1.9;color:#71485f;position:relative;z-index:2}
+.date{font-size:12px;color:#c05a8d;font-weight:bold;margin-bottom:8px}
+.quote{
+  margin-top:18px;padding:16px 18px;border-left:4px solid #ff8fbd;
+  background:#fff5fa;border-radius:0 18px 18px 0;font-style:italic
+}
+.timeline{position:relative;max-width:900px;margin:auto}
+.special-days{
+  background:
+    linear-gradient(rgba(255,249,253,.48),rgba(255,245,250,.62)),
+    url("images/595249275771715885.jpg") center 62%/cover no-repeat
+}
+.timeline:before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;
+  background:linear-gradient(#ffc1dc,#d4b6ff,#ffc1dc);transform:translateX(-50%)
+}
+.titem{width:50%;padding:16px 30px;position:relative}
+.titem:nth-child(even){margin-left:50%}
+.titem:before{
+  content:"";position:absolute;top:28px;width:15px;height:15px;border-radius:50%;
+  background:#ff78b2;box-shadow:0 0 0 7px #ffe0ed,0 0 20px #ff78b2
+}
+.titem:nth-child(odd):before{right:-7px}
+.titem:nth-child(even):before{left:-7px}
+.tbox{padding:22px;border-radius:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(7px);border:1px solid #ffd5e5;box-shadow:0 12px 35px rgba(200,90,140,.1)}
+.tbox h3{color:#c34e88;margin-bottom:7px}
+.tbox p{line-height:1.7}
+.gallery{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.gallery-card{padding:14px}
+.gallery-card img{width:100%;height:auto;display:block;border-radius:22px;object-fit:contain}
+.caption{padding:15px 8px 6px;text-align:center}
+.letter{
+  padding:45px;max-width:900px;margin:auto;text-align:center;
+  background:
+    linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),
+    url("images/letter-background.jpg") center/cover no-repeat;
+}
+.letter h3{font-size:31px;color:#c34e88;margin-bottom:25px}
+.letter p{font-size:18px;line-height:2;color:#71485f;white-space:pre-line}
+.letter-flight{display:block;width:min(100%,660px);height:auto;margin:22px auto 8px}
+.signature{margin-top:24px;color:#c34e88;font-weight:bold;font-size:18px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#memories{
+  background:
+    linear-gradient(rgba(255,249,252,.62),rgba(255,249,252,.62)),
+    url("images/memories-background.jpg") center/cover no-repeat
+}
+.memory{
+  padding:28px;text-align:center;
+  background:
+    linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),
+    url("images/memory-card-background.jpg") center/cover no-repeat;
+  border-radius:18px;
+  border:1.5px solid rgba(130,105,150,.30);
+  box-shadow:0 12px 28px rgba(125,89,130,.12);
+  transition:.3s
+}
+.cutie-pie .memory{
+  background:
+    linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),
+    url("images/cutie-pie-background.jpg") center/cover no-repeat;
+}
+.memory:hover{transform:translateY(-8px) rotate(-1deg)}
+.memory .emoji{font-size:42px;margin-bottom:10px}
+.memory h3{color:#111111;margin-bottom:8px}
+.memory p{line-height:1.7;color:#111111}
+.future{
+  padding:42px;text-align:center;
+  background:
+    linear-gradient(rgba(248,244,253,.76),rgba(248,244,253,.76)),
+    url("images/future-box-background.svg") center/cover no-repeat;
+}
+.future h3{font-size:30px;color:#c34e88;margin-bottom:20px}
+.future p{line-height:1.9}
+.birthday-page{
+  min-height:100vh;display:grid;place-items:center;overflow:hidden;text-align:center;
+  color:#fff5fa;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,87,157,.24),transparent 34%),
+    radial-gradient(#ffd7e8 1px,transparent 1.5px),
+    radial-gradient(#ff77b5 1px,transparent 1.5px),
+    linear-gradient(145deg,#321026,#581638 55%,#35102b);
+  background-size:auto,53px 53px,79px 79px,auto;
+  background-position:center,0 0,23px 17px,center;
+}
+.birthday-content{width:min(760px,100%);position:relative;z-index:1}
+.birthday-kicker{letter-spacing:4px;text-transform:uppercase;color:#ffb8d5;font-size:12px;font-weight:bold}
+.birthday-page h2{
+  margin:16px 0 0;font:clamp(43px,8vw,76px)/1.05 Georgia,"Times New Roman",serif;
+  color:#fff5fa;text-shadow:0 0 28px rgba(255,99,169,.35)
+}
+.birthday-page h2 span{display:block;color:#ff8fbd;font-style:italic}
+.birthday-message{max-width:480px;margin:12px auto 0;color:#f9dbe8;line-height:1.8}
+.birthday-cake{
+  width:min(300px,78vw);height:225px;margin:24px auto 10px;position:relative;
+  filter:drop-shadow(0 15px 20px rgba(10,0,8,.35))
+}
+.cake-plate{
+  position:absolute;bottom:15px;left:5%;width:90%;height:18px;border-radius:50%;
+  background:linear-gradient(#ffe4ef,#e878a7);box-shadow:0 5px 0 #9e3b69
+}
+.cake-layer{
+  position:absolute;border:2px solid rgba(255,255,255,.35);
+  background:linear-gradient(90deg,#d4467d,#ff8db5 48%,#d4467d);
+  box-shadow:inset 0 9px rgba(255,221,235,.22)
+}
+.cake-layer-bottom{left:12%;right:12%;bottom:36px;height:78px;border-radius:14px 14px 22px 22px}
+.cake-layer-top{left:25%;right:25%;bottom:108px;height:56px;border-radius:14px 14px 11px 11px}
+.cake-layer:after{
+  content:"";position:absolute;left:0;right:0;top:12px;height:9px;
+  background:radial-gradient(ellipse at 10px 0,#fff0f6 0 8px,transparent 9px) repeat-x;
+  background-size:28px 16px
+}
+.cake-candle{
+  position:absolute;z-index:2;bottom:162px;width:9px;height:41px;border-radius:5px 5px 2px 2px;
+  background:repeating-linear-gradient(135deg,#fff1f7 0 5px,#ff7eae 5px 9px);
+  box-shadow:0 0 8px rgba(255,205,225,.55)
+}
+.cake-candle:nth-child(1){left:39%}
+.cake-candle:nth-child(2){left:49%}
+.cake-candle:nth-child(3){left:59%}
+.cake-candle:before{
+  content:"";position:absolute;left:1px;top:-16px;width:7px;height:13px;
+  border-radius:70% 30% 65% 35%;background:#ffe486;
+  box-shadow:0 0 14px 4px rgba(255,195,91,.65);transform:rotate(8deg);
+  animation:candle-glow 1s ease-in-out infinite alternate
+}
+@keyframes candle-glow{to{opacity:.7;transform:rotate(-8deg) scale(.9)}}
+.birthday-signoff{color:#ffb8d5;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-style:italic}
+.locked{
+  padding:40px;text-align:center;max-width:700px;margin:auto;
+  background:
+    linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),
+    url("images/secret-background.jpg") center/cover no-repeat;
+}
+.locked .lock{font-size:55px;margin-bottom:10px}
+.locked form{display:flex;flex-direction:column;align-items:center;gap:12px}
+.locked input{
+  width:min(280px,100%);padding:12px 16px;border:1px solid #ffd0e2;
+  border-radius:14px;font:inherit;color:var(--text);background:#fff
+}
+#secretError{color:#c34e88;min-height:1.5em}
+.secret{
+  display:none;max-width:520px;margin:25px auto 0;padding:18px;
+  background:
+    linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),
+    url("images/secret-background.jpg") center/cover no-repeat;
+  border-radius:22px;line-height:1.9;border:1px dashed #a98acb;color:#111
+}
+.secret img{display:block;width:min(100%,260px);height:auto;object-fit:contain;margin:16px auto 0;border-radius:16px}
+.secret.show{display:block}
+.heart,.petal,.spark{position:fixed;pointer-events:none;z-index:1100}
+.heart{bottom:-40px;animation:rise 7s linear forwards}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(0) translateX(0) rotate(0)}
+  10%{opacity:1}
+  100%{opacity:0;transform:translateY(-115vh) translateX(var(--x)) rotate(360deg)}
+}
+.petal{
+  top:-40px;width:13px;height:19px;border-radius:85% 15% 75% 25%;
+  background:linear-gradient(145deg,#fff2f7 0%,#ffb4cc 48%,#e96893 100%);
+  box-shadow:0 0 8px rgba(255,155,192,.65);opacity:.9;
+  animation:fall 8s linear forwards
+}
+.petal:after{
+  content:"";position:absolute;left:48%;top:3px;width:1px;height:65%;
+  background:rgba(255,255,255,.6);transform:rotate(12deg)
+}
+.petal.light{background:linear-gradient(145deg,#fff8fb 0%,#ffd1e1 52%,#f28eae 100%)}
+@keyframes fall{
+  35%{transform:translateY(35vh) translateX(24px) rotate(240deg)}
+  70%{transform:translateY(75vh) translateX(-18px) rotate(500deg)}
+  to{transform:translateY(110vh) translateX(var(--drift)) rotate(var(--spin));opacity:.1}
+}
+.spark{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #ff70b2;animation:fade .7s forwards}
+@keyframes fade{to{opacity:0;transform:scale(0) translateY(-25px)}}
+
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+
+.popup{
+  position:fixed;inset:0;background:rgba(70,25,55,.35);backdrop-filter:blur(10px);
+  display:none;place-items:center;z-index:3000;padding:20px
+}
+.popup.show{display:grid}
+.popbox{
+  max-width:600px;
+  background:
+    linear-gradient(rgba(255,248,252,.78),rgba(255,248,252,.78)),
+    url("images/story-popup-background.jpg") left center/cover no-repeat;
+  border:2px solid #ffd0e2;border-radius:30px;padding:40px;text-align:center;
+  box-shadow:0 30px 100px rgba(80,30,60,.25)
+}
+.popbox h2{color:#c34e88;margin-bottom:16px;font-size:35px}
+.popbox p{line-height:1.8;margin-bottom:22px}
+footer{text-align:center;padding:70px 20px;color:#9a6b82}
+.story-beginning{
+  padding-bottom:24px;
+  background-color:#fff5fa;
+}
+.story-beginning .story-card:last-child{margin-bottom:0}
+.special-days{margin:24px 0}
+.beginning-photo{
+  max-width:460px;margin:0 auto 30px;padding:12px;
+  border-radius:30px;background:var(--glass);
+  border:1px solid rgba(255,150,195,.28);box-shadow:var(--shadow)
+}
+.beginning-photo img{width:100%;height:auto;object-fit:contain;border-radius:22px;display:block}
+@media(max-width:800px){
+  .navlinks{display:none}
+  .hero{padding:115px 8% 45px;text-align:center}
+  .hero-inner{grid-template-columns:1fr;gap:4px}
+  .hero-copy{margin:auto}
+  .hero h1{font-size:clamp(48px,12vw,72px)}
+  .subtitle{margin:0 auto 24px}
+  .hero-art{min-height:260px}
+  .hero-heart{width:min(78%,360px)}
+  .gallery,.memory-grid{grid-template-columns:1fr}
+  .timeline:before{left:8px}
+  .titem,.titem:nth-child(even){width:100%;margin-left:0;padding-left:35px}
+  .titem:nth-child(odd):before,.titem:nth-child(even):before{left:1px;right:auto}
+  .letter{padding:28px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">♡ Akshaya × Vignesh</div>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#beginning">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#birthday">Birthday</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Our Love Story</h1>
+      <p class="subtitle">
+        The journey of how we met, fell in love, and built our life together.
+      </p>
+      <a class="cta" href="#beginning">View our story</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-float one">♥</span>
+      <span class="hero-float two">♥</span>
+      <span class="hero-float mini mini-one">♥</span>
+      <span class="hero-float mini mini-two">♥</span>
+      <span class="hero-float mini mini-three">♥</span>
+      <span class="hero-float mini mini-four">♥</span>
+      <span class="hero-float mini mini-five">♥</span>
+      <span class="hero-float mini mini-six">♥</span>
+      <svg class="hero-heart" viewBox="0 0 500 390" role="presentation">
+        <path d="M252 333 92 218C-3 149 81 27 180 72c37 17 58 51 72 88 17-44 44-81 85-91 100-23 160 105 75 172L252 333Z"/>
+        <path d="M325 349 228 269c-56-46-17-120 36-104 25 8 41 28 53 53 11-27 29-51 56-55 59-9 84 70 34 109l-82 77Z"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="section story-beginning" id="beginning">
+  <div class="title">
+    <small>CHAPTER ZERO · OUR STORY</small>
+    <h2>Where It All Began 🌸 · Every Little Chapter 💕</h2>
+  </div>
+
+  <div class="container">
+    <div class="beginning-photo">
+      <img src="images/925803814_1159650279926014_694335028865405594_n.jpg" alt="Akshaya and Vignesh together">
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">01</div>
+        <div>
+          <div class="date">15 FEBRUARY 2026 · SUNDAY</div>
+          <h3>The ISRO Training Day</h3>
+          <p>
+            It started with a one-day ISRO training. We were both in black,
+            it was a long day, and there were only tiny moments of eye contact.
+            Nothing looked like a big beginning at the time — but somehow,
+            that day became the first page of our story.
+          </p>
+          <div class="quote">“Sometimes a whole story begins with one small look.” ♡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">02</div>
+        <div>
+          <div class="date">THE FIRST LITTLE CONVERSATIONS</div>
+          <h3>“Can I Get a Charger?” 🔌</h3>
+          <p>
+            Our first conversation began with something as simple as asking
+            for a charger. Later came the Instagram messages — good morning,
+            good night, talking about college days, marks, exams, and all the
+            ordinary things that slowly started feeling special.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="story-card" id="chapters">
+      <div class="chapter">
+        <div class="num">03</div>
+        <div>
+          <h3>The Beginning of Our Friendship 💬</h3>
+          <p>
+            I started asking about the sad Instagram notes he posted.
+            He replied in his own cute, nose-cut way. Then came more good
+            mornings, good nights, questions about college, replies to notes,
+            and those tiny conversations that slowly became part of our days.
+          </p>
+          <div class="quote">
+            I didn't know then that these ordinary messages would become
+            some of my favourite memories.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">04</div>
+        <div>
+          <h3>The “For Whom?” Note Moment 👀</h3>
+          <p>
+            One day, he put an Instagram note and I asked, “For whom did you
+            put the note?” Then he asked me the same question. I had also put
+            a note and said I put it for someone to see. He simply said “ok.”
+            I asked why he didn't ask who, and he replied that it was my
+            personal matter. I got a little upset and told him he could ask
+            me anything. His “ohhh like that” reply became one of those tiny
+            moments I still remember.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">05</div>
+        <div>
+          <h3>The Crush That Became Something More 🦋</h3>
+          <p>
+            I already had a crush on him from first year, first semester.
+            After the ISRO training in second semester, I started liking him
+            even more. I would blush, smile like crazy, and feel butterflies
+            whenever I saw him. It was such a beautiful feeling.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">06</div>
+        <div>
+          <div class="date">03 MARCH 2026</div>
+          <h3>The Day We Said It 💌</h3>
+          <p>
+            By then our normal conversations had slowly grown into something
+            more. When I heard that a girl from his class liked him, I became
+            scared and wondered what would happen if someone proposed to him.
+            So I asked him about it on Instagram. He said, “Let's see when it
+            comes.” That made me even more nervous.
+            <br><br>
+            Finally I told him that I wanted to ask something — that I liked
+            him, but didn't know whether he liked me too. Then came the words
+            I had been hoping for: he told me he loved me too. When I asked
+            what he meant, he made it clear — he loved me too. 🌹
+            <br><br>
+            For a few minutes, I couldn't believe I was actually committed to
+            Vignesh. We both felt happy, emotional, and completely surprised
+            by how beautifully that moment turned out.
+          </p>
+          <div class="quote">03.03.2026 — The beginning of our love story. ♡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">07</div>
+        <div>
+          <div class="date">27 MARCH 2026</div>
+          <h3>Our First Cheek Kiss 🌷</h3>
+          <p>
+            On college day, after the morning competition, we ate fried rice
+            together. He fed me, then gave me a cheek kiss — and I kissed his
+            cheek too. A simple little moment that became one of our most
+            special dates.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">08</div>
+        <div>
+          <h3>The Silly Fights 😂💗</h3>
+          <p>
+            Sometimes I start silly little fights for silly reasons. Somehow,
+            instead of staying angry, they turn into cute conversations,
+            understanding, and making up. Even our small disagreements became
+            part of learning each other better.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="chapter">
+        <div class="num">09</div>
+        <div>
+          <h3>The Moments That Made Me Feel Cared For 🥹</h3>
+          <p>
+            The moments when he worried about me, stood up for me, cared for
+            me when I was upset, and treated me with so much gentleness are
+            some of the memories I treasure most. Those little acts of care
+            made the relationship feel safe, warm, and meaningful.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section special-days">
+  <div class="title">
+    <small>OUR TIMELINE</small>
+    <h2>Special Dates ✨</h2>
+  </div>
+
+  <div class="timeline container">
+    <div class="titem">
+      <div class="tbox">
+        <h3>15 Feb 2026 🌸</h3>
+        <p>First meeting — the ISRO one-day training.</p>
+      </div>
+    </div>
+    <div class="titem">
+      <div class="tbox">
+        <h3>03 Mar 2026 💗</h3>
+        <p>The beginning of our love story.</p>
+      </div>
+    </div>
+    <div class="titem">
+      <div class="tbox">
+        <h3>27 Mar 2026 🌷</h3>
+        <p>Our first cheek kiss.</p>
+      </div>
+    </div>
+    <div class="titem">
+      <div class="tbox">
+        <h3>19 May 2026 💕</h3>
+        <p>A special first kiss memory.</p>
+      </div>
+    </div>
+    <div class="titem">
+      <div class="tbox">
+        <h3>22 May 2026 🍜</h3>
+        <p>A special day, a kiss, then going out to eat together — plus precious first-call memories.</p>
+      </div>
+    </div>
+    <div class="titem">
+      <div class="tbox">
+        <h3>27 Aug 2026 🌿</h3>
+        <p>Our day out to Thiruvananthapuram — just you and me, making a memory away from everyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="memories">
+  <div class="title">
+    <small>LITTLE FIRSTS</small>
+    <h2>Memories I Want to Keep 💞</h2>
+  </div>
+
+  <div class="memory-grid container">
+    <div class="memory"><div class="emoji">🫂</div><h3>First Hug</h3><p>One of the little firsts that became a forever memory.</p></div>
+    <div class="memory"><div class="emoji">💗</div><h3>First Kiss</h3><p>A special chapter in our story.</p></div>
+    <div class="memory"><div class="emoji">🤝</div><h3>First Hand Hold</h3><p>That tiny moment that somehow felt huge.</p></div>
+    <div class="memory"><div class="emoji">🍚</div><h3>First Feeding</h3><p>The fried-rice memory that became extra special.</p></div>
+    <div class="memory"><div class="emoji">🌿</div><h3>Thiruvananthapuram</h3><p>You and me, going together and making a memory of our own.</p></div>
+    <div class="memory"><div class="emoji">📱</div><h3>First Calls</h3><p>From messages to calls and video calls — another little chapter.</p></div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="title">
+    <small>OUR LITTLE GALLERY</small>
+    <h2>Two Cute Pages From Our Story 📸</h2>
+  </div>
+
+  <div class="gallery container">
+    <div class="gallery-card">
+      <img src="images/922680242_2475831206487103_4625094909717898015_n.jpg" alt="Akshaya and Vignesh together">
+      <div class="caption">♡ A tiny cute version of us ♡</div>
+    </div>
+    <div class="gallery-card">
+      <img src="images/924802531_1148018664600576_2547424374297097481_n.jpg" alt="Akshaya and Vignesh standing together">
+      <div class="caption">🌅 Under a beautiful sky, side by side</div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:22px;color:#95627b">
+    You can add more photos later by putting them in the <b>images</b> folder and adding another gallery card.
+  </p>
+</section>
+
+<section class="section cutie-pie">
+  <div class="title">
+    <small>THE THINGS I LOVE</small>
+    <h2>My Cutie Pie 🐻💗</h2>
+  </div>
+
+  <div class="container">
+    <div class="memory-grid">
+      <div class="memory"><div class="emoji">🎀</div><h3>That Cute Voice</h3><p>Your cute voice is one of those little things I could listen to for a long time.</p></div>
+      <div class="memory"><div class="emoji">🌷</div><h3>Maturity + Childishness</h3><p>The mix of maturity and childish behaviour makes you uniquely you.</p></div>
+      <div class="memory"><div class="emoji">✨</div><h3>Your Look</h3><p>Handsome, decent, and somehow always my cutie pie.</p></div>
+      <div class="memory"><div class="emoji">🫶</div><h3>Your Caring Side</h3><p>The caring boyfriend who notices little things and makes me feel looked after.</p></div>
+      <div class="memory"><div class="emoji">🐻</div><h3>Your Cute Possessive Side</h3><p>When you get a little possessive or annoyed, you somehow look extra cute to me.</p></div>
+      <div class="memory"><div class="emoji">🌸</div><h3>Just You</h3><p>All those little things together are what make you my favourite person.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="letter">
+  <div class="title">
+    <small>FROM PUCHA KUTTY</small>
+    <h2>A Letter For My Cutie Pie 💌</h2>
+  </div>
+
+  <div class="letter">
+    <h3>My Cutie Pie Mama,</h3>
+    <p>Naathan un chella pucha ena panurae da mama.
+Cutie mama, una konjitae iruganum pola irukuthu mama.
+Apdiyae hug pani kiss pani apdiyae iruganum polyae iruku da mama.
+
+Sikram marriage panuvom seriya mama.
+Aprm everyday jolly than namaku.
+Aprm kutty kutty sanda potutu atha samathan padithitu
+jolly ah life ah enjoy panuvom seriya da mama.
+
+Aprm long drive polam, neraiya trip pola,
+senthu work panalam, aprm late night drive polam,
+aprm movies pagalm n8 vidiyae vidiyae ok va mama.
+
+Love you mama.
+Ummah ummah ummah ummah ummah 😽😽😽</p>
+    <img class="letter-flight" src="images/paper-plane-trail.png" alt="A paper plane with a dotted trail of hearts">
+    <div class="signature">
+      Yours lovingly,<br>
+      Pucha Kutty Akshaya 😽
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="title">
+    <small>LOCKED CHAPTER</small>
+    <h2>A Secret Just For You 🔐</h2>
+  </div>
+
+  <div class="locked container">
+    <div class="lock">🔐💗</div>
+    <p>There is a tiny hidden message here. Enter the password to read it.</p>
+    <br>
+    <form onsubmit="unlockSecret(event)">
+      <label for="secretPassword">Password</label>
+      <input id="secretPassword" type="password" inputmode="numeric" autocomplete="off" required>
+      <button class="cta" type="submit">💗 Unlock My Secret</button>
+      <p id="secretError" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="secret" id="secret">
+      Love you mama. Una vittutu naa pogave maten da.
+      Nee enakku romba pudicha person. Nee enakku romba important.
+      Eppovumae un koodavae irukanum nu aasai.
+      Namma rendu perum serndhu neraiya cute memories create pannalaam.
+      Love you mama — ummah ummah ummah 💗😘
+      <img src="images/926120755_1687340226097927_1981741070093672500_n.jpg" alt="Akshaya and Vignesh together">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="future">
+  <div class="title">
+    <small>THE CHAPTERS AHEAD</small>
+    <h2>Our Future Dreams 🌸</h2>
+  </div>
+
+  <div class="future container">
+    <h3>More Love. More Memories. More Us. ♡</h3>
+    <p>
+      Loving each other more, building a future with lots of effort,
+      growing together, travelling together, working together,
+      going on long drives, watching movies, making our own little
+      traditions, and one day creating a warm family filled with love,
+      laughter, good values, and happy memories.
+      <br><br>
+      The future chapter is still blank — and that's the beautiful part.
+      We get to write it slowly, one memory at a time. ✨
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="title">
+    <small>ONE LAST SURPRISE</small>
+    <h2>Click The Heart 💗</h2>
+  </div>
+  <div style="text-align:center">
+    <button class="cta" onclick="openPopup()">💗 Our Story Isn't Finished</button>
+  </div>
+</section>
+
+<section class="section birthday-page" id="birthday" aria-labelledby="birthday-title">
+  <div class="birthday-content">
+    <p class="birthday-kicker">A little celebration, just for you</p>
+    <h2 id="birthday-title">Happy Birthday <span>Mama ♡</span></h2>
+    <div class="birthday-cake" role="img" aria-label="A pink birthday cake with three glowing candles">
+      <span class="cake-candle"></span>
+      <span class="cake-candle"></span>
+      <span class="cake-candle"></span>
+      <div class="cake-layer cake-layer-top"></div>
+      <div class="cake-layer cake-layer-bottom"></div>
+      <div class="cake-plate"></div>
+    </div>
+    <p class="birthday-message">
+      Happy birthday, mama! I’m so grateful that our paths crossed and that I get to share this beautiful relationship with you, mama.
+      From our first little conversations to all the memories we keep making, every moment with you feels special, mama.
+      You make me feel loved, cared for, and understood, mama, and I hope I can give you that same love every day.
+      Our relationship means the world to me, mama; I’ll keep choosing you, cheering for you, and growing beside you, mama.
+      May your birthday be filled with laughter, warmth, and all the happiness you deserve, mama.
+      I love you so much, mama — today and always! 💗
+    </p>
+    <p class="birthday-signoff">Forever yours, Akshaya</p>
+  </div>
+</section>
+
+<footer>
+  Made with lots of pink sparkles, tiny hearts and memories ♡<br>
+  Akshaya × Vignesh · 2026
+</footer>
+
+<audio id="backgroundMusic" autoplay loop preload="auto">
+  <source src="song/Velicha-Poove.mp3" type="audio/mpeg">
+</audio>
+
+<div class="popup" id="popup">
+  <div class="popbox">
+    <h2>🌸 One More Thing...</h2>
+    <p>
+      From the first ISRO training day to every little conversation,
+      every laugh, every first, every trip, and every memory —
+      this website is only a small collection of the story.
+      <br><br>
+      There are still so many chapters left to write. 💗
+      <br><br>
+      <b>Keep this little corner of our story forever. ✨</b>
+    </p>
+    <button class="cta" onclick="closePopup()">♡ Close</button>
+  </div>
+</div>
+
+<script>
+const backgroundMusic=document.getElementById("backgroundMusic");
+backgroundMusic.play().catch(error=>{
+  console.warn("Background music autoplay was blocked or failed:",error);
+});
+function startBackgroundMusic(){
+  document.removeEventListener("pointerdown",startBackgroundMusic);
+  document.removeEventListener("keydown",startBackgroundMusic);
+  if(backgroundMusic.paused){
+    backgroundMusic.play().catch(error=>{
+      console.warn("Background music could not start after page interaction:",error);
+    });
+  }
+}
+document.addEventListener("pointerdown",startBackgroundMusic,{once:true});
+document.addEventListener("keydown",startBackgroundMusic,{once:true});
+
+function unlockSecret(event){
+  event.preventDefault();
+  const passwordInput=document.getElementById("secretPassword");
+  const errorMessage=document.getElementById("secretError");
+  if(passwordInput.value!=="2629"){
+    errorMessage.textContent="That password isn't right. Try again 💗";
+    passwordInput.select();
+    return;
+  }
+  errorMessage.textContent="";
+  document.getElementById("secret").classList.add("show");
+  burstHearts(16);
+}
+
+function openPopup(){
+  document.getElementById("popup").classList.add("show");
+  burstHearts(30);
+}
+function closePopup(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+function burstHearts(n){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=["💗","💕","💖","♡","✨"][Math.floor(Math.random()*5)];
+    h.style.left=(Math.random()*100)+"vw";
+    h.style.fontSize=(14+Math.random()*25)+"px";
+    h.style.setProperty("--x",(-120+Math.random()*240)+"px");
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8500);
+  }
+}
+setInterval(()=>burstHearts(1),900);
+
+function createPetal(){
+  const p=document.createElement("div");
+  p.className=Math.random()>.5?"petal":"petal light";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(6+Math.random()*6)+"s";
+  p.style.setProperty("--drift",(-100+Math.random()*200)+"px");
+  p.style.setProperty("--spin",(360+Math.random()*720)+"deg");
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),13000);
+}
+setInterval(createPetal,850);
+
+document.addEventListener("mousemove",e=>{
+  if(Math.random()>.45)return;
+  const s=document.createElement("div");
+  s.className="spark";
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),700);
+});
+
+document.addEventListener("click",e=>{
+  for(let i=0;i<3;i++){
+    const s=document.createElement("div");
+    s.className="spark";
+    s.style.left=(e.clientX+Math.random()*25-12)+"px";
+    s.style.top=(e.clientY+Math.random()*25-12)+"px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),700);
+  }
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closePopup();
+});
+</script>
+
+</body>
+</html>
